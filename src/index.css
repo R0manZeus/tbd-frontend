@@ -1,0 +1,231 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme tokens ─────────────────────────────────────────── */
+:root,
+[data-theme='dark'] {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-elevated: #0f172a;
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --border: #334155;
+  --text: #f1f5f9;
+  --text-muted: #64748b;
+  --text-secondary: #94a3b8;
+  --accent: #3b82f6;
+  --accent-soft: rgba(59, 130, 246, 0.15);
+  --bullish: #22c55e;
+  --bearish: #ef4444;
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='light'] {
+  --bg-primary: #f1f5f9;
+  --bg-secondary: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: rgba(15, 23, 42, 0.05);
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-secondary: #475569;
+  --accent: #2563eb;
+  --accent-soft: rgba(37, 99, 235, 0.12);
+  --bullish: #16a34a;
+  --bearish: #dc2626;
+  --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+/* Shared interactive affordances */
+.tbd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.1s ease,
+    box-shadow 0.15s ease;
+}
+.tbd-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  transform: translateY(-1px);
+}
+.tbd-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.tbd-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.tbd-btn-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+}
+.tbd-btn-primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.tbd-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.tbd-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.tbd-card-hover:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.tbd-interactive {
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+  cursor: pointer;
+}
+.tbd-interactive:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.latest-release-window {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  overflow: hidden;
+}
+.latest-release-item {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0;
+  white-space: nowrap;
+  font-size: 1.35rem;
+  font-weight: 700;
+  animation: latestRelease 6s ease-in-out;
+}
+@keyframes latestRelease {
+  0% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  10% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  83.33% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+
+/* Force theme-aware surfaces when authors used hardcoded slate utilities */
+.bg-slate-900, .bg-slate-950 {
+  background-color: var(--bg-elevated) !important;
+}
+.bg-slate-800 {
+  background-color: var(--bg-secondary) !important;
+}
+.border-slate-700, .border-slate-800 {
+  border-color: var(--border) !important;
+}
+.text-slate-300, .text-slate-200 {
+  color: var(--text-secondary) !important;
+}
+.text-slate-400, .text-slate-500 {
+  color: var(--text-muted) !important;
+}
+
+/* Prefer theme text on card surfaces that used text-white for dark-only UI */
+[data-theme='light'] .theme-card,
+[data-theme='light'] .tbd-card {
+  color: var(--text);
+}
+[data-theme='light'] .theme-card .text-white,
+[data-theme='light'] .tbd-card .text-white {
+  color: var(--text) !important;
+}
+/* Keep true white text on accent/primary action buttons */
+[data-theme='light'] .bg-accent,
+[data-theme='light'] .bg-accent *,
+[data-theme='light'] button.tbd-btn-primary,
+[data-theme='light'] a.tbd-btn-primary {
+  color: #fff !important;
+}
+
+
+/* ── Theme-aware form controls (do not override layout) ───── */
+[data-theme] input,
+[data-theme] select,
+[data-theme] textarea {
+  color-scheme: light dark;
+}
+
+[data-theme='light'] input:not([type='checkbox']):not([type='radio']),
+[data-theme='light'] select,
+[data-theme='light'] textarea {
+  background-color: var(--bg-secondary);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+[data-theme='dark'] input:not([type='checkbox']):not([type='radio']),
+[data-theme='dark'] select,
+[data-theme='dark'] textarea {
+  background-color: var(--bg-elevated);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+/* Tables / cards that used hardcoded dark */
+[data-theme='light'] .tbd-card,
+[data-theme='light'] [class*='rounded'][style*='background'] {
+  /* styles already use vars where replaced */
+}
+
+/* Prevent residual slate utilities from looking dark in light mode */
+[data-theme='light'] .text-foreground {
+  color: var(--text);
+}
