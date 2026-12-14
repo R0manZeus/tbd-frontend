@@ -3,22 +3,22 @@ import {
   Activity,
   ArrowRight,
   BarChart2,
-  BookOpen,
+
   Check,
   CheckCircle,
   ChevronRight,
-  CircleDollarSign,
+
   Globe2,
   LineChart,
   Menu,
   Shield,
   Sparkles,
   Target,
-  TrendingDown,
+
   TrendingUp,
   Users,
   X,
-  Zap,
+
 } from 'lucide-react';
 
 const useCountUp = (

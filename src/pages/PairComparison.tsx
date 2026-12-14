@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import TopBar from '../components/layout/TopBar';
 import BiasTag from '../components/ui/BiasTag';
 import ScoreGauge from '../components/ui/ScoreGauge';
@@ -365,14 +365,14 @@ function buildConvictionSignals(comparison: any): {
 }
 
 
+const FREE_PAIR = {
+  base: 'GBP',
+  quote: 'USD',
+  pair: 'GBP/USD',
+};
+
 const PairComparison: React.FC = () => {
   const { isFree, loading: planLoading } = usePlan();
-
-  const FREE_PAIR = {
-    base: 'GBP',
-    quote: 'USD',
-    pair: 'GBP/USD',
-  };
 
   const [base, setBase] = useState(FREE_PAIR.base);
   const [quote, setQuote] = useState(FREE_PAIR.quote);
@@ -435,17 +435,9 @@ const PairComparison: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    if (!planLoading) {
-      if (isFree) {
-        fetchComparison(FREE_PAIR.base, FREE_PAIR.quote);
-      } else {
-        fetchAllPairs();
-      }
-    }
-  }, [planLoading, isFree]);
 
-  const fetchAllPairs = async () => {
+
+    const fetchAllPairs = useCallback(async () => {
     setLoadingPairs(true);
 
     try {
@@ -466,11 +458,11 @@ const PairComparison: React.FC = () => {
     } finally {
       setLoadingPairs(false);
     }
-  };
+  }, []);
 
-  const fetchComparison = async (
-    selectedBase = base,
-    selectedQuote = quote
+    const fetchComparison = useCallback(async (
+    selectedBase: string,
+    selectedQuote: string
   ) => {
     if (selectedBase === selectedQuote) {
       setError('Base and quote currencies must be different');
@@ -502,7 +494,17 @@ const PairComparison: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+    useEffect(() => {
+    if (!planLoading) {
+      if (isFree) {
+        fetchComparison(FREE_PAIR.base, FREE_PAIR.quote);
+      } else {
+        fetchAllPairs();
+      }
+    }
+  }, [planLoading, isFree, fetchComparison, fetchAllPairs]);
 
   const sortedPairs = useMemo(() => {
     return [...allPairs].sort(

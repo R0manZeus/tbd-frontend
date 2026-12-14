@@ -65,7 +65,7 @@ const Dashboard: React.FC = () => {
 
   const navigate = useNavigate();
 
-  const cacheKey = `dashboard:${isFree ? 'free' : 'pro'}`;
+  
 
     const fetchData = async (force = false) => {
     const key = `dashboard:${isFree ? 'free' : 'pro'}`;

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import TopBar from '../components/layout/TopBar';
 import BiasTag from '../components/ui/BiasTag';
 import ScoreGauge from '../components/ui/ScoreGauge';
@@ -120,7 +120,7 @@ const Scorecard: React.FC = () => {
           ? 'Bearish Momentum'
           : 'Neutral Momentum';
 
-  const fetchHistory = async (currency: string) => {
+    const fetchHistory = useCallback(async (currency: string) => {
     try {
       const res = await getCurrencyHistory(currency);
 
@@ -133,9 +133,9 @@ const Scorecard: React.FC = () => {
     } catch (err) {
       console.error('History fetch failed:', err);
     }
-  };
+  }, []);
 
-  const fetchData = async () => {
+  const fetchData = useCallback(async () => {
     setLoading(true);
 
     try {
@@ -157,11 +157,11 @@ const Scorecard: React.FC = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [fetchHistory]);
 
-  useEffect(() => {
+    useEffect(() => {
     fetchData();
-  }, []);
+  }, [fetchData]);
 
   const scoreTone = (score: number) => {
     if (score >= 60) {
