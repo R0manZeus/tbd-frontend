@@ -79,8 +79,9 @@ export function login(options: KeycloakLoginOptions = {}) {
 }
 
 export function register() {
-  return keycloak.register({
+  return keycloak.login({
     redirectUri: `${window.location.origin}/app`,
+    action: 'register',
   });
 }
 
