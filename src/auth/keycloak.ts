@@ -78,12 +78,18 @@ export function login(options: KeycloakLoginOptions = {}) {
   });
 }
 
-export function register() {
-  return keycloak.login({
+
+export async function register(): Promise<void> {
+  const loginUrl = await keycloak.createLoginUrl({
     redirectUri: `${window.location.origin}/app`,
-    action: 'register',
   });
+
+  const registrationUrl = new URL(loginUrl);
+  registrationUrl.searchParams.set('prompt', 'create');
+
+  window.location.assign(registrationUrl.toString());
 }
+
 
 export function loginWithGoogle() {
   const idpHint = runtime.googleIdentityProvider || 'google';
