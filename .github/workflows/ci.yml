@@ -13,7 +13,7 @@ env:
   IMAGE_NAME: tbd-frontend
   KUSTOMIZE_REPO: tbd-kustomize-repo
   KUSTOMIZE_BRANCH: main
-  KUSTOMIZE_DIR: apps/frontend/overlays/prod
+  KUSTOMIZE_DIR: base/frontend
   KUSTOMIZE_IMAGE_NAME: tbd-frontend
 
 jobs:
