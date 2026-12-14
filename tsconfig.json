@@ -1,5 +1,9 @@
 {
   "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "keycloak-js": ["node_modules/keycloak-js/lib/keycloak.d.ts"]
+    },
     "target": "es5",
     "lib": [
       "dom",
