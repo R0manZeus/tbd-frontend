@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 : "${API_BASE_URL:=/api/v1}"
-: "${KEYCLOAK_URL:=http://auth.localhost}"
+: "${KEYCLOAK_URL:=http://localhost:8080}"
 : "${KEYCLOAK_REALM:=tradedbydesign}"
 : "${KEYCLOAK_CLIENT_ID:=tradedbydesign-frontend}"
 : "${GOOGLE_IDENTITY_PROVIDER:=google}"
