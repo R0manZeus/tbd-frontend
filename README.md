@@ -22,7 +22,7 @@ The container generates `runtime-config.js` at startup. Set these environment va
 | Variable | Meaning | Default |
 |---|---|---|
 | `API_BASE_URL` | Same-origin API prefix routed by Istio | `/api/v1` |
-| `KEYCLOAK_URL` | Public Keycloak base URL | `http://auth.localhost` |
+| `KEYCLOAK_URL` | Public Keycloak base URL | `http://auth.tradedbydesign.test` |
 | `KEYCLOAK_REALM` | Keycloak realm | `tradedbydesign` |
 | `KEYCLOAK_CLIENT_ID` | Public SPA client | `tradedbydesign-frontend` |
 | `GOOGLE_IDENTITY_PROVIDER` | Keycloak IdP alias | `google` |
@@ -63,3 +63,4 @@ The runtime image serves the static application through Nginx on port `8080`. `/
 2. Configure Keycloak password-reset and SMTP settings if password recovery is to be offered.
 3. Configure Identity-owned plan and admin role claims consistently with the Keycloak tokens consumed by backend services. The current Identity service persists plan/admin state but does not yet synchronize those values into Keycloak token claims.
 4. Verify every API route through Istio and run browser-level login, refresh, logout, admin and plan-entitlement tests before production.
+
