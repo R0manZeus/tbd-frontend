@@ -22,7 +22,7 @@ The container generates `runtime-config.js` at startup. Set these environment va
 | Variable | Meaning | Default |
 |---|---|---|
 | `API_BASE_URL` | Same-origin API prefix routed by Istio | `/api/v1` |
-| `KEYCLOAK_URL` | Public Keycloak base URL | `http://auth.tradedbydesign.test` |
+| `KEYCLOAK_URL` | Public Keycloak base URL | `https://auth.tradedbydesign.test` |
 | `KEYCLOAK_REALM` | Keycloak realm | `tradedbydesign` |
 | `KEYCLOAK_CLIENT_ID` | Public SPA client | `tradedbydesign-frontend` |
 | `GOOGLE_IDENTITY_PROVIDER` | Keycloak IdP alias | `google` |

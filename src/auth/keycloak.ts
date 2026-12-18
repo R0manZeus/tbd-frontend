@@ -18,7 +18,7 @@ const runtime = window.RUNTIME_CONFIG || {};
 export const API_BASE = (runtime.apiBaseUrl || '/api/v1').replace(/\/$/, '');
 
 export const keycloak = new Keycloak({
-  url: runtime.keycloakUrl || 'http://auth.tradedbydesign.test',
+  url: runtime.keycloakUrl || 'https://auth.tradedbydesign.test',
   realm: runtime.keycloakRealm || 'tradedbydesign',
   clientId: runtime.keycloakClientId || 'tradedbydesign-frontend',
 });
