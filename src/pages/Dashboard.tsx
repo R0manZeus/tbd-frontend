@@ -41,9 +41,32 @@ const Dashboard: React.FC = () => {
     newsFeed: any[];
   };
 
-  const initialDash: DashboardCache | null =
-    getCache<DashboardCache>('dashboard:free') ||
-    getCache<DashboardCache>('dashboard:pro');
+    const isDashboardCache = (value: unknown): value is DashboardCache => {
+    if (!value || typeof value !== 'object') return false;
+
+    const cache = value as DashboardCache;
+
+    return (
+      Array.isArray(cache.currencies) &&
+      Array.isArray(cache.topPairs) &&
+      Array.isArray(cache.cbSchedule) &&
+      Array.isArray(cache.newsFeed)
+    );
+  };
+
+  const readDashboardCache = (key: string): DashboardCache | null => {
+    const cached = getCache<unknown>(key);
+
+    if (cached === null) return null;
+    if (isDashboardCache(cached)) return cached;
+
+    invalidateCache(key);
+    return null;
+  };
+
+  const initialDash =
+    readDashboardCache('dashboard:free') ||
+    readDashboardCache('dashboard:pro');
 
   const [currencies, setCurrencies] = useState<CurrencyScore[]>(
     initialDash?.currencies ?? []
@@ -80,7 +103,7 @@ const Dashboard: React.FC = () => {
       }
     }
 
-    const cached = getCache<DashboardCache>(key);
+    const cached = readDashboardCache(key);
     if (cached && !force) {
       setCurrencies(cached.currencies);
       setTopPairs(cached.topPairs);
