@@ -29,8 +29,16 @@ export type JournalEntryPayload = {
   bias_alignment?: string; tags?: string[];
 };
 
-export const getJournalEntries = async (): Promise<JournalEntry[]> => {
-  const res = await api.get('/journal/entries');
+export const getJournalEntries = async (
+  force = false
+): Promise<JournalEntry[]> => {
+  const res = await api.get(
+    '/journal/entries',
+    force
+      ? { headers: { 'x-skip-cache': '1' } }
+      : undefined
+  );
+
   return res.data.entries as JournalEntry[];
 };
 export const createJournalEntry = (entry: JournalEntryPayload) => api.post('/journal/entries', entry);

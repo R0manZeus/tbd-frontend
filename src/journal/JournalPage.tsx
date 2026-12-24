@@ -332,7 +332,7 @@ export default function JournalPage() {
     setLoading(true);
 
     try {
-      const data = await getJournalEntries();
+      const data = await getJournalEntries(force);
 
       setEntries(data);
       setCache('journal-entries', data);
